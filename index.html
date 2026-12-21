@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAY VADETTİN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1230">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg id="mascot" viewBox="0 0 100 100" width="52" height="52" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B7BFF"/><stop offset="1" stop-color="#4A2FA8"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="46" fill="url(#g)"/>
+    <ellipse class="eye" cx="34" cy="42" rx="5.5" ry="5.5" fill="#fff"/>
+    <ellipse class="eye" cx="66" cy="42" rx="5.5" ry="5.5" fill="#fff"/>
+    <path d="M26 33 Q34 27 42 33" stroke="#2A1670" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M58 33 Q66 27 74 33" stroke="#2A1670" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M36 60 Q50 74 64 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="40" y="82" width="20" height="7" rx="3" fill="#FF7A8A"/>
+  </svg>
+  <div class="ht"><h1>Bay Vadettin</h1><p id="status">Hazır</p></div>
+</header>
+
+<main>
+  <section id="tab-chat" class="tab active">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="partial" class="partial"></div>
+    <div class="chips">
+      <button class="chip" data-q="Bugün için günlük programımı hazırla.">Günlük program</button>
+      <button class="chip" data-q="Bana verimlilik için birkaç öneri ver.">Öneri ver</button>
+      <button class="chip" id="stopSpeak" hidden>Sesi durdur</button>
+    </div>
+    <form id="chatForm" class="composer">
+      <button type="button" id="micBtn" class="icon" aria-label="Mikrofon">🎤</button>
+      <input id="chatInput" placeholder="Mesajınızı yazın…" autocomplete="off">
+      <button class="icon primary" aria-label="Gönder">➤</button>
+    </form>
+  </section>
+
+  <section id="tab-tasks" class="tab">
+    <h2>Günlük görevler</h2>
+    <form id="taskForm" class="row"><input id="taskInput" placeholder="Yeni görev…"><button class="icon primary">+</button></form>
+    <ul id="taskList" class="list"></ul>
+  </section>
+
+  <section id="tab-notes" class="tab">
+    <h2>Not defteri</h2>
+    <form id="noteForm" class="col">
+      <input id="noteTitle" placeholder="Başlık">
+      <textarea id="noteBody" rows="3" placeholder="Not"></textarea>
+      <button class="btn">Kaydet</button>
+    </form>
+    <ul id="noteList" class="list"></ul>
+  </section>
+
+  <section id="tab-rem" class="tab">
+    <h2>Hatırlatıcılar</h2>
+    <form id="remForm" class="col">
+      <input id="remTitle" placeholder="Ne hatırlatayım?">
+      <input id="remTime" type="datetime-local">
+      <button class="btn">Hatırlatıcı kur</button>
+    </form>
+    <p class="hint" id="remHint"></p>
+    <ul id="remList" class="list"></ul>
+  </section>
+
+  <section id="tab-set" class="tab">
+    <h2>Ayarlar</h2>
+    <div class="card">
+      <h3>Tema</h3>
+      <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select>
+    </div>
+    <div class="card">
+      <h3>Yapay zekâ sunucusu</h3>
+      <p class="hint">Cloudflare Worker adresiniz. API anahtarı uygulamada değil, Worker içinde saklanır.</p>
+      <input id="endpoint" placeholder="https://bay-vadettin.kullanici.workers.dev">
+      <button class="btn" id="saveEndpoint">Kaydet</button>
+    </div>
+    <div class="card">
+      <h3>Ses</h3>
+      <label class="sw"><input type="checkbox" id="speakToggle"> Cevapları sesli oku</label>
+      <select id="voiceSel"></select>
+      <button class="btn" id="testVoice" type="button">Sesi dene</button>
+      <p class="hint" id="voiceHint"></p>
+    </div>
+    <div class="card">
+      <h3>Bildirimler ve gizlilik</h3>
+      <button class="btn" id="notifBtn" type="button">Bildirim izni ver</button>
+      <p class="hint">Mikrofon yalnızca mikrofon düğmesine bastığınızda dinler. Ses kaydedilmez. Tanıma işlemini Chrome/Google yapar. Verileriniz yalnızca bu telefonda tutulur; yapay zekâ sorularınız sizin Worker'ınıza gider.</p>
+      <button class="btn danger" id="wipe" type="button">Tüm verilerimi sil</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="chat" class="on"><span>💬</span>Sohbet</button>
+  <button data-tab="tasks"><span>✅</span>Görevler</button>
+  <button data-tab="notes"><span>📝</span>Notlar</button>
+  <button data-tab="rem"><span>⏰</span>Hatırlat</button>
+  <button data-tab="set"><span>⚙️</span>Ayarlar</button>
+</nav>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
